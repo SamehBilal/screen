@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" class="m-load m-font m-menu m-pop m-move">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shashty · شاشتي</title>
+<meta name="theme-color" content="#EDEBE6">
+<meta name="description" content="Every film and series I saw, am watching and want to watch, in Arabic and English. كل فيلم ومسلسل شاهدته، أشاهده، أو أريد مشاهدته.">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/shashty-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="شاشتي">
+<link rel="preload" href="assets/fonts/noto-kufi-arabic/noto-kufi-arabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/instrument-serif/instrument-serif.css">
+<link rel="stylesheet" href="assets/fonts/markazi-text/markazi-text.css">
+<link rel="stylesheet" href="assets/fonts/noto-kufi-arabic/noto-kufi-arabic.css">
+<link rel="stylesheet" href="assets/fonts/amiri/amiri.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/templates.css">
+<link rel="stylesheet" href="css/midad.css">
+<link rel="stylesheet" href="css/capsule.css">
+<link rel="stylesheet" href="css/reports.css">
+<link rel="stylesheet" href="css/screen.css">
+<script src="js/i18n.js"></script>
+</head>
+<body>
+<!-- The logo is the word شاشة on the same square grid as the books site's مكتبتي. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 34 13"><path fill-rule="evenodd" d="M0 7h6v6H0zM2 9h2v2H2zM.5 3.500h2v2H.5zM3.500 3.500h2v2h-2zM8 7h2v4h2V7h2v4h2V7h2v6H6v-2h2zM10.500 3.500h2v2h-2zM13.500 3.500h2v2h-2zM12 .500h2v2h-2zM20 0h2v13h-2zM24 7h2v4h2V7h2v4h2V7h2v6H22v-2h2zM26.500 3.500h2v2h-2zM29.500 3.500h2v2h-2zM28 .500h2v2h-2z"/></symbol></svg>
+<div class="splash" id="splash" aria-hidden="true">
+  <svg class="mark" viewBox="0 0 34 13" fill="currentColor">
+    <svg class="mk-tail" x="0" y="0" width="6" height="13" viewBox="0 0 6 13"><path fill-rule="evenodd" d="M0 7h6v6H0zM2 9h2v2H2zM.5 3.500h2v2H.5zM3.500 3.500h2v2h-2z"/></svg>
+    <svg class="mk-meem" x="6" y="0" width="12" height="13" viewBox="6 0 12 13"><path fill-rule="evenodd" d="M8 7h2v4h2V7h2v4h2V7h2v6H6v-2h2zM10.500 3.500h2v2h-2zM13.500 3.500h2v2h-2zM12 .500h2v2h-2z"/></svg>
+    <svg class="mk-alif" x="20" y="0" width="2" height="13" viewBox="20 0 2 13"><path fill-rule="evenodd" d="M20 0h2v13h-2z"/></svg>
+    <svg class="mk-noon" x="22" y="0" width="12" height="13" viewBox="22 0 12 13"><path fill-rule="evenodd" d="M24 7h2v4h2V7h2v4h2V7h2v6H22v-2h2zM26.500 3.500h2v2h-2zM29.500 3.500h2v2h-2zM28 .500h2v2h-2z"/></svg>
+  </svg>
+</div>
+<header class="top">
+  <a class="brand logo" href="#top"><svg class="logo-mark" viewBox="0 0 34 13" fill="currentColor" aria-hidden="true"><use href="#mark"/></svg><span class="logo-ar" lang="ar">شاشتي</span><span class="logo-en">SHASHTY</span></a>
+  <div class="find" id="find" role="search">
+    <input id="q" type="search" autocomplete="off" dir="auto" data-ph="Did I see it?|هل شاهدته؟" data-al="Search your films and series by any of their names|ابحث في أفلامك ومسلسلاتك" aria-controls="answer">
+    <div class="answer" id="answer" aria-live="polite" hidden></div>
+  </div>
+  <div class="top-acts">
+    <button class="btn" data-act="quick"><span data-s="Add|أضف"></span><span class="wide-only both-only"> / <span lang="ar" class="ar">أضف</span></span></button>
+    <button class="btn" id="more" popovertarget="menu"><span data-s="More|المزيد"></span><span class="wide-only both-only"> / <span lang="ar" class="ar">المزيد</span></span></button>
+  </div>
+  <div id="menu" popover>
+    <div class="ui-lang" role="group" aria-labelledby="uiLangH"><span id="uiLangH" data-l="Site language|لغة الموقع"></span>
+      <span class="ui-opts"><button type="button" data-ui="ar" lang="ar">العربية</button><button type="button" data-ui="en">English</button><button type="button" data-ui="mixed" dir="ltr">Both / <span lang="ar">الاثنتان</span></button></span></div>
+    <button data-act="reports" class="m-chart" data-s="Reports and charts|التقارير والرسوم"></button>
+    <button data-act="bulk" class="m-list" data-s="Add a list of titles|أضف قائمة عناوين"></button>
+    <button data-act="import" data-s="Import from IMDb or Letterboxd|استورد من IMDb أو Letterboxd"></button>
+    <button data-act="details" class="m-pic" id="detailsBtn" data-s="Find missing covers and details|ابحث عن الأغلفة والتفاصيل الناقصة"></button>
+    <button data-act="refresh" class="m-again" data-s="Check for new episodes|افحص الحلقات الجديدة"></button>
+    <button data-act="colours" class="m-ink" id="colours" aria-pressed="false" data-s="Covers in their own colours|الأغلفة بألوانها"></button>
+    <button data-act="clear-samples" id="clearSamples" hidden data-s="Remove the samples|أزل الأمثلة"></button>
+    <button data-act="install" class="m-app" id="install" data-s="Install the app|ثبّت التطبيق"></button>
+    <button data-act="backup" class="m-save" data-s="Save a backup file|احفظ نسخة احتياطية"></button>
+    <button data-act="restore" data-s="Restore from a backup|استرجع نسخة احتياطية"></button>
+    <p id="backupNote"></p>
+  </div>
+  <nav class="tabs" id="tabs" data-al="Sections|الأقسام"></nav>
+</header>
+
+<main id="top">
+  <section id="next" class="sec s3" aria-labelledby="h-next">
+    <h1 class="vh" id="h-next" data-s="Up next|التالي"></h1>
+    <div class="s3-body">
+      <div class="s3-shelf" tabindex="0" role="group" data-al="What to watch next. Use the arrow keys to browse and Enter to open.|ما ستشاهده بعد هذا. تنقّل بالأسهم وافتح بزر الإدخال."><div class="s3-stage" aria-hidden="true"></div></div>
+      <div class="s3-foot">
+        <button class="s3-arrow prev" data-al="Previous|السابق"><svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M5 1 1 5l4 4M1 5h16" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <div class="s3-cap" aria-live="polite">
+          <div class="s3-line s3-title"></div><div class="s3-line s3-ar"></div><div class="s3-line s3-sub lbl"></div><div class="s3-line s3-why"></div>
+          <button class="btn cobalt s3-open"><svg width="8" height="9" viewBox="0 0 8 9" aria-hidden="true"><path d="m0 .5 8 4-8 4z" fill="currentColor"/></svg><span id="openText"></span></button>
+        </div>
+        <button class="s3-arrow next" data-al="Next|التالي"><svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="m13 1 4 4-4 4M17 5H1" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      </div>
+    </div>
+    <div class="empty" id="e-next"></div>
+    <div class="s3-end lbl"><span id="endCount"></span><a href="#watching"><span data-l="All my lists|كل القوائم"></span> ↓</a></div>
+  </section>
+
+  <section id="watching" class="sec" aria-labelledby="h-watching"><div class="sec-head"><h2 class="sec-h" id="h-watching" data-s="Watching|أشاهده الآن"></h2><p class="lbl both-only" lang="ar">أشاهده الآن</p></div><div id="b-watching"></div></section>
+  <section id="want" class="sec" aria-labelledby="h-want"><div class="sec-head"><h2 class="sec-h" id="h-want" data-s="Want to watch|أريد مشاهدته"></h2><p class="lbl both-only" lang="ar">أريد مشاهدته</p></div><div id="b-want"></div></section>
+  <section id="saw" class="sec room" aria-labelledby="h-saw">
+    <div class="sec-head"><h2 class="sec-h" id="h-saw" data-s="What I saw|ما شاهدته"></h2><p class="lbl both-only" lang="ar">ما شاهدته</p><p class="room-count lbl" id="count"></p><button class="btn rp-go" data-act="reports" data-l="Reports|تقارير"></button></div>
+    <div class="room-tools" id="tools">
+      <div class="chips" id="chips" role="group" data-al="Show|اعرض"></div>
+      <label id="genrePick"><span data-s="Genre|النوع"></span> <select id="genre"></select></label>
+      <label><span data-s="Sort by|رتّب حسب"></span> <select id="sort"></select></label>
+    </div>
+    <div id="b-saw"></div>
+  </section>
+  <section id="hold" class="sec fix" aria-labelledby="h-hold"><div class="sec-head"><h2 class="sec-h" id="h-hold" data-s="On hold and dropped|متوقف ومتروك"></h2><p class="lbl both-only" lang="ar">متوقف ومتروك</p></div><div class="fix-tabs chips" id="holdTabs" role="group" data-al="Show|اعرض"></div><div id="b-hold"></div></section>
+</main>
+
+<footer class="foot">
+  <div class="foot-books" id="footSpines" aria-hidden="true"></div>
+  <div class="foot-in">
+    <a class="logo" href="#top" data-al="Shashty, back to the top|شاشتي، إلى الأعلى"><svg class="logo-mark" viewBox="0 0 34 13" fill="currentColor" aria-hidden="true"><use href="#mark"/></svg><span class="logo-en">SHASHTY</span></a>
+    <p class="foot-line"><span data-s="Every film and series I saw, am watching and want to watch.|كل فيلم ومسلسل شاهدته، أشاهده، أو أريد مشاهدته."></span> <span class="both-only" lang="ar" dir="rtl">كل فيلم ومسلسل شاهدته، أشاهده، أو أريد مشاهدته.</span></p>
+    <p class="foot-count lbl" id="footCount"></p>
+    <nav class="foot-lists" id="footLists" data-al="All lists|كل القوائم"></nav>
+    <div class="acts foot-acts">
+      <button class="btn solid" data-act="quick" data-l="Add|أضف"></button>
+      <button class="btn" data-act="reports" data-l="Reports|تقارير"></button>
+      <button class="btn" data-act="backup" data-l="Save a backup|نسخة احتياطية"></button>
+      <a class="btn" href="#top"><span data-l="Back to top|إلى الأعلى"></span> ↑</a>
+    </div>
+    <p class="hint" data-s="Series and air times come from TVmaze, films from Wikidata and Wikipedia.|المسلسلات ومواعيد العرض من TVmaze، والأفلام من ويكي بيانات وويكيبيديا."></p>
+  </div>
+</footer>
+
+<dialog id="look" class="look"></dialog>
+
+<dialog id="quick" class="sheet" aria-labelledby="quick-h">
+  <form id="quickForm" novalidate>
+    <header><h2 id="quick-h" data-s="Add a film or series|أضف فيلمًا أو مسلسلًا"></h2><button type="button" class="x" data-close data-al="Close|إغلاق"></button></header>
+    <div class="sheet-body">
+      <fieldset class="seg"><legend data-s="Add them as|أضفها إلى"></legend>
+        <label><input type="radio" name="as" value="done" checked><span data-s="I saw it|شاهدته"></span></label>
+        <label><input type="radio" name="as" value="watching"><span data-s="I’m watching it|أشاهده الآن"></span></label>
+        <label><input type="radio" name="as" value="want"><span data-s="Want to watch|أريد مشاهدته"></span></label>
+        <label><input type="radio" name="as" value="paused"><span data-s="On hold|متوقف"></span></label>
+        <label><input type="radio" name="as" value="dropped"><span data-s="Dropped it|تركته"></span></label>
+      </fieldset>
+      <div>
+        <label for="qTitle" data-s="Title, in English, Arabic or its own language|الاسم بالعربية أو الإنجليزية أو لغته الأصلية"></label>
+        <div class="quick-line"><input id="qTitle" dir="auto" autocomplete="off" enterkeyhint="done" role="combobox" aria-expanded="false" aria-controls="qList" aria-describedby="qHelp"><button class="btn solid" id="qGo" data-s="Add|أضف"></button></div>
+        <p class="hint" id="qHelp" role="status"></p>
+        <p class="dupe" id="qMsg" role="status" hidden></p>
+        <ul class="quick-list" id="qList" role="listbox" data-al="Results|النتائج"></ul>
+      </div>
+      <div id="qAdded" aria-live="polite"></div>
+    </div>
+    <footer><button type="button" class="link" id="qFull" data-s="Fill in all the details|اكتب كل التفاصيل"></button><span class="grow"></span><button type="button" class="btn" data-close data-s="Done|تم"></button></footer>
+  </form>
+</dialog>
+
+<dialog id="edit" class="sheet" aria-labelledby="edit-h">
+  <form id="form" method="dialog" novalidate>
+    <header><h2 id="edit-h"></h2><button type="button" class="x" data-close data-al="Close|إغلاق"></button></header>
+    <div class="sheet-body">
+      <div class="with-cover">
+        <div class="pic"><div id="pic"></div>
+          <label class="btn small"><span data-s="Add a picture|أضف صورة"></span><input type="file" id="photo" accept="image/*" class="vh"></label>
+          <button type="button" class="link" id="noPic" data-s="Remove picture|احذف الصورة" hidden></button></div>
+        <div class="grid">
+          <label class="wide"><span data-s="Title|الاسم"></span><input name="title" required dir="auto"></label>
+          <div class="wide dupe" id="dupe" aria-live="polite" hidden></div>
+          <div class="wide finder"><button type="button" class="btn small" id="lookup" data-s="Find details and cover|ابحث عن التفاصيل والغلاف"></button><span class="hint" data-s="Asks TVmaze and Wikidata|من TVmaze وويكي بيانات"></span></div>
+          <div class="wide" id="found" aria-live="polite"></div>
+        </div>
+      </div>
+      <fieldset class="seg"><legend data-s="Which list?|أي قائمة؟"></legend>
+        <label><input type="radio" name="status" value="want"><span data-s="Want to watch|أريد مشاهدته"></span></label>
+        <label><input type="radio" name="status" value="watching"><span data-s="Watching|أشاهده"></span></label>
+        <label><input type="radio" name="status" value="done"><span data-s="Saw it|شاهدته"></span></label>
+        <label><input type="radio" name="status" value="paused"><span data-s="On hold|متوقف"></span></label>
+        <label><input type="radio" name="status" value="dropped"><span data-s="Dropped|تركته"></span></label>
+      </fieldset>
+      <div class="checks"><label data-when="want"><input type="checkbox" name="top"> <span data-s="Put it on the Up next shelf|ضعه على رف التالي"></span></label>
+        <label data-when="done"><input type="checkbox" name="fav"> <span data-s="One of my favourites|من المفضلة"></span></label></div>
+      <fieldset class="seg" data-when="want"><legend data-s="How soon?|متى؟"></legend>
+        <label><input type="radio" name="level" value="now"><span data-s="Right away|حالًا"></span></label>
+        <label><input type="radio" name="level" value="soon"><span data-s="Soon|قريبًا"></span></label>
+        <label><input type="radio" name="level" value="maybe"><span data-s="Maybe|ربما"></span></label>
+        <label><input type="radio" name="level" value=""><span data-s="Not set|غير محدد"></span></label>
+      </fieldset>
+      <div class="grid">
+        <label data-when="watching paused dropped"><span data-s="Episode reached|الحلقة التي وصلت إليها"></span><input name="at" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+        <label><span data-s="Episodes|عدد الحلقات"></span><input name="episodes" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+        <label data-when="done watching paused dropped"><span data-s="My score, 1 to 10|تقييمي من 1 إلى 10"></span><input name="score" inputmode="numeric" maxlength="2" autocomplete="off"></label>
+        <label data-when="watching done paused dropped"><span data-s="Started on|بدأته يوم"></span><input type="date" name="started"></label>
+        <label data-when="done"><span data-s="Finished on|أنهيته يوم"></span><input type="date" name="finished"></label>
+        <label data-when="done watching"><span data-s="Times watched in full|مرات المشاهدة كاملًا"></span><input name="times" inputmode="numeric" maxlength="2" autocomplete="off"></label>
+      </div>
+      <details id="moreFields"><summary data-s="More details|تفاصيل أكثر"></summary>
+        <div class="grid">
+          <label><span data-s="Director or network|المخرج أو الشبكة"></span><input name="by" dir="auto"></label>
+          <label><span data-s="Part of a series|ضمن سلسلة"></span><input name="series" dir="auto" list="seriesList"><datalist id="seriesList"></datalist></label>
+          <label><span data-s="Kind|الشكل"></span><select name="format"></select></label>
+          <label><span data-s="Year|السنة"></span><input name="year" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+          <label><span data-s="Minutes, or minutes an episode|المدة أو مدة الحلقة بالدقائق"></span><input name="duration" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+          <label><span data-s="Genres, with commas|الأنواع بينها فاصلة"></span><input name="genres" dir="auto"></label>
+          <label><span data-s="Original name|الاسم الأصلي"></span><input name="native" dir="auto"></label>
+          <label><span data-s="Arabic name|الاسم العربي"></span><input name="alt" dir="auto"></label>
+        </div>
+      </details>
+      <div class="grid"><label><span data-s="Where I watch it|أين أشاهده"></span><input name="where" dir="auto" placeholder="Netflix"></label>
+        <label><span data-s="Link to watch|رابط المشاهدة"></span><input name="link" type="url" dir="ltr" autocomplete="off" placeholder="https://…"></label></div>
+      <label><span data-s="Notes|ملاحظات"></span><textarea name="notes" rows="3" dir="auto"></textarea></label>
+    </div>
+    <footer><button type="button" class="link danger" id="del" data-s="Delete|احذف"></button><span class="grow"></span><button type="button" class="btn" data-close data-s="Cancel|إلغاء"></button><button class="btn solid" value="save" id="save" data-s="Save|احفظ"></button></footer>
+  </form>
+</dialog>
+
+<dialog id="bulk" class="sheet" aria-labelledby="bulk-h">
+  <form id="bulkForm" method="dialog">
+    <header><h2 id="bulk-h" data-s="Add a list of titles|أضف قائمة عناوين"></h2><button type="button" class="x" data-close data-al="Close|إغلاق"></button></header>
+    <div class="sheet-body">
+      <label><span data-s="One film or series per line. A year in brackets helps when names repeat. Covers and episodes are found afterwards.|فيلم أو مسلسل في كل سطر. السنة بين قوسين تفيد عند تشابه الأسماء. الأغلفة والحلقات تُضاف بعدها."></span><textarea name="list" rows="9" dir="auto" placeholder="Inception&#10;Dune (2021)&#10;Breaking Bad"></textarea></label>
+      <fieldset class="seg"><legend data-s="Add them as|أضفها إلى"></legend>
+        <label><input type="radio" name="as" value="done" checked><span data-s="I saw them|شاهدتها"></span></label>
+        <label><input type="radio" name="as" value="watching"><span data-s="I’m watching them|أشاهدها"></span></label>
+        <label><input type="radio" name="as" value="want"><span data-s="Want to watch|أريد مشاهدتها"></span></label>
+      </fieldset>
+      <div id="bulkNote" aria-live="polite"></div>
+    </div>
+    <footer><span class="grow"></span><button type="button" class="btn" data-close data-s="Cancel|إلغاء"></button><button class="btn solid" id="bulkGo" disabled></button></footer>
+  </form>
+</dialog>
+
+<dialog id="import" class="sheet small" aria-labelledby="import-h">
+  <div class="sheet-in">
+    <header><h2 id="import-h" data-s="Import a list|استورد قائمة"></h2><button type="button" class="x" data-close data-al="Close|إغلاق"></button></header>
+    <div class="sheet-body">
+      <div><p><b>IMDb</b></p><p class="hint" data-s="On imdb.com open Your ratings or your watchlist and choose Export. What you rated goes to What I saw, the rest to Want to watch.|في imdb.com افتح تقييماتك أو قائمة المشاهدة واختر Export. ما قيّمته يذهب إلى ما شاهدته، والباقي إلى أريد مشاهدته."></p></div>
+      <div><p><b>Letterboxd</b></p><p class="hint" data-s="On letterboxd.com choose Settings, Data, Export. Unzip the file, then open diary.csv, ratings.csv, watched.csv or watchlist.csv.|في letterboxd.com اختر Settings ثم Data ثم Export. فك الضغط ثم افتح diary.csv أو ratings.csv أو watched.csv أو watchlist.csv."></p></div>
+    </div>
+    <footer><span class="grow"></span><button type="button" class="btn" data-close data-s="Cancel|إلغاء"></button><button type="button" class="btn solid" data-act="restore" data-s="Open the file|افتح الملف"></button></footer>
+  </div>
+</dialog>
+
+<dialog id="reports" class="sheet rp" aria-labelledby="rp-h"><div class="sheet-in">
+  <header><h2 id="rp-h" data-s="Reports|تقارير"></h2><button type="button" class="x" data-close data-al="Close|إغلاق"></button></header>
+  <div class="sheet-body rp-body" id="rpBody"></div>
+</div></dialog>
+<dialog id="rpList" class="sheet rp-list" aria-labelledby="rpl-h"><div class="sheet-in">
+  <header><h2 id="rpl-h"></h2><button type="button" class="x" data-close data-al="Close|إغلاق"></button></header>
+  <div class="sheet-body"><ul id="rpRows"></ul></div>
+</div></dialog>
+
+<input type="file" id="file" accept=".json,.csv" class="vh" tabindex="-1" aria-hidden="true">
+<div class="grain" aria-hidden="true"></div>
+<div id="toast" popover="manual" role="status"></div>
+
+<script>I18N.apply(document);</script>
+<script src="js/match.js"></script>
+<script src="js/store.js"></script>
+<script src="js/cover.js"></script>
+<script src="js/shelf3d.js"></script>
+<script src="js/sources.js"></script>
+<script src="js/import.js"></script>
+<script src="js/mytitles.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

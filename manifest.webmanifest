@@ -1,0 +1,22 @@
+{
+  "name": "Shashty · شاشتي",
+  "short_name": "شاشتي",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EDEBE6",
+  "theme_color": "#EDEBE6",
+  "description": "Every film and series I saw, am watching and want to watch.",
+  "categories": ["entertainment", "lifestyle"],
+  "icons": [
+    { "src": "assets/icons/shashty-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/shashty-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/shashty-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Did I see it? / هل شاهدته؟", "url": "./?do=search" },
+    { "name": "Add a film or series / أضف فيلمًا أو مسلسلًا", "url": "./?do=quick" },
+    { "name": "Reports / تقارير", "url": "./?do=reports" }
+  ]
+}
